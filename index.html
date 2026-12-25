@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#4c3b64"><meta name="description" content="Budget du foyer, charges, enveloppes, épargne et défis."><meta name="apple-mobile-web-app-capable" content="yes"><link rel="manifest" href="./manifest.webmanifest"><link rel="icon" href="./icons/icon-192.png"><link rel="apple-touch-icon" href="./icons/icon-192.png"><link rel="stylesheet" href="./style.css"><title>Notre Budget au Carré</title></head>
+<body>
+<header><div class="brand"><div class="brand-icon" aria-hidden="true">€</div><div><h1>Notre Budget au Carré</h1><p>Le budget commun de Delphine &amp; Anthony</p></div></div><button id="install" class="button secondary hidden">Installer</button></header>
+<main>
+<section class="monthbar" aria-label="Mois du budget">
+ <div class="monthnav"><button type="button" class="round" id="prev" aria-label="Mois précédent">‹</button><div class="monthcenter"><h2 id="monthTitle"></h2><p id="cycle"></p></div><button type="button" class="round" id="next" aria-label="Mois suivant">›</button></div>
+ <div class="monthactions"><label class="monthpick">Choisir un mois <input id="monthPicker" type="month"></label><button id="copyPrev" class="button secondary">Reprendre le mois précédent</button></div>
+</section>
+<section class="overview" aria-label="Résumé du budget">
+ <div class="balance-main"><div class="over-label">Reste à affecter</div><div id="plannedBalance" class="balance">0,00 €</div><div id="budgetStatus" class="balance-caption" role="status">Ressources prévues moins toutes les affectations.</div><div class="meter" aria-hidden="true"><div id="progress"></div></div><div class="meter-legend"><span>Budget affecté</span><strong id="allocationPercent">—</strong></div></div>
+ <div class="balance-details"><div><span>Ressources prévues</span><strong id="plannedIncome">0 €</strong></div><div><span>Dépenses &amp; affectations</span><strong id="plannedOut">0 €</strong></div><div class="rule"></div><div><span>Solde sur les montants saisis</span><strong id="actualBalance">0 €</strong></div><small>Reçu − payé − dépensé − mis de côté</small></div>
+</section>
+<nav class="tabs" aria-label="Rubriques"><button data-tab="budget" aria-current="page">Budget</button><button data-tab="periods">Périodes</button><button data-tab="savings">Épargne &amp; défis</button><button data-tab="history">Historique</button></nav>
+<section id="view" aria-label="Contenu du budget"></section>
+<footer><span id="saveStatus">Enregistré sur cet appareil</span><div class="footerbuttons"><button class="link-button" id="export">Exporter JSON</button><button class="link-button" id="import">Importer JSON</button><input id="importFile" type="file" accept=".json,application/json" hidden></div></footer>
+</main><script src="./app.js"></script></body></html>
